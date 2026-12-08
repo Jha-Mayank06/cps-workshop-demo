@@ -1,0 +1,997 @@
+/* ═══════════════════════════════════════════════════════════
+   CPS & Robotics Workshop — Registration Form Styles
+   Design system: Nunito + JetBrains Mono, orange #FF6B00
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --primary: #ff6b00;
+  --primary-dark: #e05a00;
+  --primary-light: #fff3eb;
+  --secondary: #1a1a2e;
+  --bg: #f8f9fc;
+  --white: #ffffff;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #ef4444;
+  --success: #10b981;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── URGENCY BAR ─────────────────────────────────────────── */
+.urgency-bar {
+  background: var(--secondary);
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.urgency-bar .gold {
+  color: #ffd700;
+}
+
+.blink {
+  animation: blink 1.2s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  background: var(--primary);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.back-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 26px;
+  align-items: start;
+}
+
+/* ── FORM HEADING ────────────────────────────────────────── */
+.form-heading {
+  margin-bottom: 22px;
+}
+
+.form-tag {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.form-heading h1 {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.form-heading h1 span {
+  color: var(--primary);
+}
+
+.form-heading p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Payment done badge */
+#payment-done-badge {
+  display: none;
+  margin-top: 14px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ── FORM CARD ───────────────────────────────────────────── */
+.form-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ── STEPS BAR ───────────────────────────────────────────── */
+.steps-bar {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.steps-bar h4 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.steps-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--white);
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* active step */
+.step.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.step.active .step-num {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* done step */
+.step.done {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.step.done .step-num {
+  background: var(--success);
+  color: #fff;
+}
+
+/* ── SECTION TITLE ───────────────────────────────────────── */
+.fs-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-light);
+  margin-bottom: 16px;
+  margin-top: 24px;
+}
+
+.fs-title:first-of-type {
+  margin-top: 0;
+}
+
+.step3-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: -10px 0 16px;
+}
+
+/* ── FIELDS ──────────────────────────────────────────────── */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.req {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.opt {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 13px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.09);
+  background: #fff;
+}
+
+input.err {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.09);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ── PLAN SELECTION ──────────────────────────────────────── */
+.plan-select {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.plan-opt {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg);
+  position: relative;
+}
+
+.plan-opt:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.plan-opt input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* workshop selected */
+.plan-opt.selected-workshop {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* internship selected */
+.plan-opt.selected-internship {
+  border-color: var(--info);
+  background: #eff6ff;
+}
+
+.plan-opt-check {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: all 0.2s;
+}
+
+.plan-opt.selected-workshop .plan-opt-check {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.plan-opt.selected-internship .plan-opt-check {
+  border-color: var(--info);
+  background: var(--info);
+  color: #fff;
+}
+
+.plan-opt-name {
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.plan-opt.selected-workshop .plan-opt-name {
+  color: var(--primary);
+}
+
+.plan-opt.selected-internship .plan-opt-name {
+  color: var(--info);
+}
+
+.plan-opt-price {
+  font-size: 22px;
+  font-weight: 900;
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 2px;
+}
+
+.plan-opt.selected-workshop .plan-opt-price {
+  color: var(--primary);
+}
+
+.plan-opt.selected-internship .plan-opt-price {
+  color: var(--info);
+}
+
+.plan-opt-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── PAYMENT SECTION ─────────────────────────────────────── */
+.pay-section {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 18px;
+  border: 1.5px dashed var(--primary);
+  background: var(--primary-light);
+  border-radius: 12px;
+}
+
+.pay-section h3 {
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 6px;
+  color: var(--secondary);
+}
+
+.pay-section p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.pay-amount {
+  display: block;
+  font-size: 36px;
+  font-weight: 900;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.pay-btn-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.28);
+}
+
+.pay-btn-main:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.pay-btn-main:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pay-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.already-paid-link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.already-paid-link:hover {
+  color: var(--primary-dark);
+}
+
+/* ── RADIO OPTIONS ───────────────────────────────────────── */
+.radio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.radio-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s;
+  background: var(--bg);
+}
+
+.radio-opt:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.radio-opt input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+  border: none;
+  box-shadow: none;
+  background: none;
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
+/* ── ERROR MESSAGE ───────────────────────────────────────── */
+.err-msg {
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--danger);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ── SUBMIT BUTTON ───────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 107, 0, 0.4);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.privacy-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ── SUCCESS SCREEN ──────────────────────────────────────── */
+.success-screen {
+  display: none;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 44px 28px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.si {
+  font-size: 60px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.success-screen h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.success-screen p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+#payment-reminder {
+  display: none;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.back-home-btn {
+  display: inline-block;
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 12px 28px;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.back-home-btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 20px;
+}
+
+/* Countdown */
+.cd-sidebar {
+  background: var(--secondary);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.cd-slbl {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.cd-stimer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.cds-unit {
+  text-align: center;
+}
+
+.cds-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd700;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 8px;
+  border-radius: 6px;
+  min-width: 42px;
+  display: block;
+}
+
+.cds-lbl {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  display: block;
+}
+
+.cds-sep {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.25);
+  margin-bottom: 14px;
+}
+
+/* Seats */
+.seats-box {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  border-radius: 10px;
+  padding: 11px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--danger);
+}
+
+/* Price box */
+.price-box {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.pb-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.pb-plan-row {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.pb-plan-row.workshop-plan {
+  border-left: 3px solid var(--primary);
+}
+
+.pb-plan-row.internship-plan {
+  border-left: 3px solid var(--info);
+}
+
+.pb-plan-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.pb-plan-price {
+  font-size: 22px;
+  font-weight: 900;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.pb-plan-row.workshop-plan .pb-plan-price {
+  color: var(--primary);
+}
+
+.pb-plan-row.internship-plan .pb-plan-price {
+  color: var(--info);
+}
+
+.sb-feats {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf .ck {
+  color: var(--success);
+}
+
+/* Trust box */
+.trust-box {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trust-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+/* ── PRICE SAVE BADGE (shared) ───────────────────────────── */
+.price-save {
+  display: inline-block;
+  background: #ecfdf5;
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-top: 2px;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 60px;
+  }
+
+  .sidebar {
+    order: -1;
+    position: static;
+  }
+
+  nav {
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  nav {
+    padding: 10px 14px;
+  }
+
+  .nav-logo {
+    font-size: 15px;
+  }
+
+  .logo-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  main {
+    padding: 18px 14px 50px;
+    gap: 18px;
+  }
+
+  /* Hide sidebar on mobile as per user request */
+  .sidebar {
+    display: none;
+  }
+
+  /* Make steps fit in one line */
+  .steps-list {
+    flex-wrap: nowrap;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .step {
+    padding: 6px 10px;
+    font-size: 11px;
+    flex: 1;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .step-num {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    min-width: 20px;
+  }
+
+  .form-heading {
+    display: none;
+  }
+
+  .form-heading h1 {
+    font-size: 22px;
+  }
+
+  .form-card {
+    padding: 18px 14px;
+  }
+
+  .field-row,
+  .plan-select,
+  .radio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cd-stimer {
+    gap: 3px;
+  }
+
+  .submit-btn {
+    font-size: 14px;
+    padding: 13px;
+  }
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
