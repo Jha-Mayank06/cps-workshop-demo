@@ -110,7 +110,7 @@ phases.forEach((phase) => {
 // ===== COUNTDOWN TIMER =====
 
 // 🔴 Set your deadline here
-const deadline = new Date("2026-05-15T23:59:59").getTime();
+const deadline = Date.now() + 7 * 24 * 60 * 60 * 1000; // rolling 7-day countdown
 
 function updateCountdown() {
   const now = new Date().getTime();

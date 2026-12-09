@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Dashboard â€” CPS Workshop</title>
+    <title>Admin Dashboard — CPS Workshop</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
@@ -16,9 +16,9 @@
     <!-- LOGIN GATE -->
     <div id="login-gate">
       <div class="login-box">
-        <span class="login-logo">ðŸ”</span>
+        <span class="login-logo">🔐</span>
         <h2>Admin Dashboard</h2>
-        <p>CPS & Robotics Workshop â€” Admin Portal</p>
+        <p>CPS & Robotics Workshop — Admin Portal</p>
         <div class="login-field">
           <label>Username</label>
           <input
@@ -33,11 +33,11 @@
           <input
             type="password"
             id="admin-pass"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             onkeydown="if (event.key === 'Enter') tryLogin();"
           />
         </div>
-        <button class="login-btn" onclick="tryLogin()">Login â†’</button>
+        <button class="login-btn" onclick="tryLogin()">Login →</button>
         <p style="margin-top:12px;font-size:13px;opacity:.8">Portfolio demo login: <b>demo</b> / <b>demo</b></p>
         <div class="login-err" id="login-err"></div>
       </div>
@@ -48,13 +48,13 @@
       <!-- TOPBAR -->
       <div class="topbar">
         <div class="topbar-logo">
-          <div class="li">ðŸ¤–</div>
+          <div class="li">🤖</div>
           CPS Admin
         </div>
         <div class="topbar-right">
           <span class="topbar-badge" id="topbar-count">0 Registrations</span>
           <span class="topbar-badge" id="topbar-paid" style="background:var(--success);color:#fff">0 Paid</span>
-          <button class="action-btn btn-info" onclick="refreshData()" id="refresh-btn" style="padding:6px 14px;font-size:12px;">ðŸ”„ Refresh</button>
+          <button class="action-btn btn-info" onclick="refreshData()" id="refresh-btn" style="padding:6px 14px;font-size:12px;">🔄 Refresh</button>
           <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
       </div>
@@ -64,27 +64,27 @@
         <div class="sidebar">
           <div class="nav-section-label">Overview</div>
           <div class="nav-item active" onclick="showPage('dashboard', this)">
-            <span class="ni">ðŸ“Š</span> Dashboard
+            <span class="ni">📊</span> Dashboard
           </div>
           <div class="nav-sep"></div>
           <div class="nav-section-label">Students</div>
           <div class="nav-item" onclick="showPage('students', this)">
-            <span class="ni">ðŸ‘¥</span> All Registrations
+            <span class="ni">👥</span> All Registrations
           </div>
           <div class="nav-item" onclick="showPage('internship', this)">
-            <span class="ni">ðŸŽ“</span> Internship Requests
+            <span class="ni">🎓</span> Internship Requests
           </div>
           <div class="nav-sep"></div>
           <div class="nav-section-label">Communication</div>
           <div class="nav-item" onclick="showPage('announce', this)">
-            <span class="ni">ðŸ“¢</span> Announcements
+            <span class="ni">📢</span> Announcements
           </div>
           <div class="nav-sep"></div>
           <div
             class="nav-item"
             onclick="window.open('../index.html', '_blank')"
           >
-            <span class="ni">ðŸŒ</span> View Website
+            <span class="ni">🌐</span> View Website
           </div>
         </div>
 
@@ -94,17 +94,17 @@
           <div class="page active" id="page-dashboard">
             <div class="page-hdr">
               <div>
-                <h1>ðŸ“Š Dashboard</h1>
+                <h1>📊 Dashboard</h1>
                 <p>Overview of all registrations and program status</p>
               </div>
               <button class="action-btn btn-success" onclick="exportCSV()">
-                â¬‡ï¸ Export All CSV
+                ⬇️ Export All CSV
               </button>
             </div>
 
             <div class="stat-cards">
               <div class="stat-card">
-                <div class="sc-icon">ðŸ‘¥</div>
+                <div class="sc-icon">👥</div>
                 <div
                   class="sc-val"
                   id="stat-total"
@@ -115,7 +115,7 @@
                 <div class="sc-label">Total Registrations</div>
               </div>
               <div class="stat-card">
-                <div class="sc-icon">ðŸ› ï¸</div>
+                <div class="sc-icon">🛠️</div>
                 <div
                   class="sc-val"
                   id="stat-workshop"
@@ -126,7 +126,7 @@
                 <div class="sc-label">Workshop Only</div>
               </div>
               <div class="stat-card">
-                <div class="sc-icon">ðŸŽ“</div>
+                <div class="sc-icon">🎓</div>
                 <div
                   class="sc-val"
                   id="stat-internship"
@@ -137,7 +137,7 @@
                 <div class="sc-label">Workshop + Internship</div>
               </div>
               <div class="stat-card">
-                <div class="sc-icon">âœ…</div>
+                <div class="sc-icon">✅</div>
                 <div
                   class="sc-val"
                   id="stat-paid"
@@ -148,7 +148,7 @@
                 <div class="sc-label">Total Paid</div>
               </div>
               <div class="stat-card">
-                <div class="sc-icon">ðŸ’³</div>
+                <div class="sc-icon">💳</div>
                 <div
                   class="sc-val"
                   id="stat-unpaid"
@@ -159,7 +159,7 @@
                 <div class="sc-label">Pending Payment</div>
               </div>
               <div class="stat-card">
-                <div class="sc-icon">â³</div>
+                <div class="sc-icon">⏳</div>
                 <div
                   class="sc-val"
                   id="stat-pending"
@@ -176,7 +176,7 @@
               <div class="table-toolbar">
                 <h3>Recent Registrations</h3>
                 <button class="action-btn btn-success" onclick="exportCSV()">
-                  â¬‡ï¸ Export CSV
+                  ⬇️ Export CSV
                 </button>
               </div>
               <div class="table-wrap">
@@ -200,11 +200,11 @@
           <div class="page" id="page-students">
             <div class="page-hdr">
               <div>
-                <h1>ðŸ‘¥ All Registrations</h1>
+                <h1>👥 All Registrations</h1>
                 <p>Complete list of registered students</p>
               </div>
               <button class="action-btn btn-success" onclick="exportCSV()">
-                â¬‡ï¸ Export CSV
+                ⬇️ Export CSV
               </button>
             </div>
 
@@ -212,7 +212,7 @@
               <div class="table-toolbar">
                 <h3>Students</h3>
                 <div class="search-box">
-                  <span>ðŸ”</span>
+                  <span>🔍</span>
                   <input
                     type="text"
                     id="student-search"
@@ -270,14 +270,14 @@
           <div class="page" id="page-internship">
             <div class="page-hdr">
               <div>
-                <h1>ðŸŽ“ Internship Requests</h1>
+                <h1>🎓 Internship Requests</h1>
                 <p>Approve or reject internship applications</p>
               </div>
               <button
                 class="action-btn btn-success"
                 onclick="exportInternshipCSV()"
               >
-                â¬‡ï¸ Export Internship CSV
+                ⬇️ Export Internship CSV
               </button>
             </div>
 
@@ -317,7 +317,7 @@
           <div class="page" id="page-announce">
             <div class="page-hdr">
               <div>
-                <h1>ðŸ“¢ Announcements</h1>
+                <h1>📢 Announcements</h1>
                 <p>Send bulk messages to registered students</p>
               </div>
             </div>
@@ -357,7 +357,7 @@
                     ></textarea>
                   </div>
                   <button class="send-btn" onclick="sendAnnouncement()">
-                    ðŸ“¤ Send Announcement
+                    📤 Send Announcement
                   </button>
                 </div>
               </div>
@@ -367,7 +367,7 @@
                 <p>History of sent announcements</p>
                 <div class="announce-log" id="announce-log">
                   <div class="empty-state" style="padding: 24px">
-                    <span class="ei">ðŸ“­</span>
+                    <span class="ei">📭</span>
                     <p>No announcements sent yet</p>
                   </div>
                 </div>
@@ -389,7 +389,7 @@
         <div id="modal-fields"></div>
         <div class="modal-btns">
           <button class="modal-btn btn-info" onclick="refreshAndCloseModal()" style="background:var(--info);color:#fff">
-            ðŸ”„ Refresh Payment
+            🔄 Refresh Payment
           </button>
           <button class="modal-btn close-btn" onclick="closeModal()">
             Close
@@ -406,10 +406,10 @@
         <div id="review-modal-fields"></div>
         <div class="modal-btns">
           <button class="modal-btn approve" onclick="approveInternship()">
-            âœ… Approve
+            ✅ Approve
           </button>
           <button class="modal-btn reject" onclick="rejectInternship()">
-            âŒ Reject
+            ❌ Reject
           </button>
           <button class="modal-btn close-btn" onclick="closeReviewModal()">
             Cancel
